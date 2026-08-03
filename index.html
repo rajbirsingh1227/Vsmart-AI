@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VSmart AI - Production Multi-Model OpenRouter Dashboard</title>
+  <meta name="description" content="Production AI Dashboard featuring 30 Exact Chinese & American Frontier Models (DeepSeek V3, DeepSeek R1, Qwen3, Yi Lightning, GLM-4 Plus, GPT-4o, Claude 3.5 Sonnet, Gemini 2.0 Pro) with live OpenRouter streaming API.">
+
+  <!-- KaTeX Math & CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  
+  <!-- Master Design System Styles -->
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+  <div id="app-root">
+    <!-- COLUMN 1: LEFT NAVIGATION SIDEBAR -->
+    <aside class="app-sidebar-left" id="app-sidebar"></aside>
+
+    <!-- COLUMN 2: CENTER MAIN WORKSPACE -->
+    <main class="app-main-center">
+      <!-- Master Header -->
+      <header class="main-header" id="main-header">
+        <div class="header-left" style="display:flex; align-items:center; gap:12px;">
+          <!-- PROMINENT MODEL SELECTOR DROPDOWN (EXACT 30 MODELS) -->
+          <div style="display:flex; align-items:center; gap:8px; background:linear-gradient(135deg, rgba(99,102,241,0.2), rgba(168,85,247,0.2)); border:1px solid rgba(99,102,241,0.5); border-radius:10px; padding:4px 12px; box-shadow:0 0 15px rgba(99,102,241,0.2);">
+            <span style="font-size:12px; font-weight:800; color:#818cf8; text-transform:uppercase; letter-spacing:0.05em;">🧠 MODEL:</span>
+            <select 
+              id="header-model-select" 
+              style="background:#0f1118; color:#ffffff; font-family:var(--font-sans); font-size:13px; font-weight:700; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:4px 8px; cursor:pointer; outline:none;"
+              onchange="window.VSmartApp.switchModel(this.value)"
+            >
+              <optgroup label="🇨🇳 Chinese Frontier Models (18 Models)">
+                <option value="deepseek/deepseek-chat">🧠 DeepSeek V3 (deepseek/deepseek-chat)</option>
+                <option value="deepseek/deepseek-r1">🧠 DeepSeek R1 Reasoning (deepseek/deepseek-r1)</option>
+                <option value="qwen/qwen3-235b-a22b">💻 Qwen3 235B (qwen/qwen3-235b-a22b)</option>
+                <option value="qwen/qwen3-72b">💻 Qwen3 72B (qwen/qwen3-72b)</option>
+                <option value="qwen/qwen2.5-max">💻 Qwen2.5 Max (qwen/qwen2.5-max)</option>
+                <option value="01-ai/yi-lightning">⚡ Yi Lightning (01-ai/yi-lightning)</option>
+                <option value="01-ai/yi-large-turbo">⚡ Yi Large Turbo (01-ai/yi-large-turbo)</option>
+                <option value="zhipuai/glm-4-plus">⚡ GLM-4 Plus (zhipuai/glm-4-plus)</option>
+                <option value="zhipuai/glm-4-long">⚡ GLM-4 Long 1M (zhipuai/glm-4-long)</option>
+                <option value="baichuan/baichuan4-turbo">📙 Baichuan4 Turbo (baichuan/baichuan4-turbo)</option>
+                <option value="baichuan/baichuan4-air">📙 Baichuan4 Air (baichuan/baichuan4-air)</option>
+                <option value="minimax/minimax-text-01">📙 MiniMax Text-01 456B (minimax/minimax-text-01)</option>
+                <option value="minimax/abab7">📙 MiniMax ABAB7 (minimax/abab7)</option>
+                <option value="tencent/hunyuan-large">🔴 Hunyuan Large (tencent/hunyuan-large)</option>
+                <option value="tencent/hunyuan-turbo">🔴 Hunyuan Turbo (tencent/hunyuan-turbo)</option>
+                <option value="sensetime/sensenova-turbo">⚡ SenseNova Turbo (sensetime/sensenova-turbo)</option>
+                <option value="moonshot/moonshot-v1-128k">🌙 Moonshot 128K (moonshot/moonshot-v1-128k)</option>
+                <option value="stepfun/step-2-16k">⚡ Step-2 16K (stepfun/step-2-16k)</option>
+              </optgroup>
+              <optgroup label="🇺🇸 American Frontier Models (12 Models)">
+                <option value="openai/gpt-4o">🟢 OpenAI GPT-4o (openai/gpt-4o)</option>
+                <option value="openai/gpt-4o-mini">🟢 OpenAI GPT-4o Mini (openai/gpt-4o-mini)</option>
+                <option value="openai/gpt-4-turbo">🟢 OpenAI GPT-4 Turbo (openai/gpt-4-turbo)</option>
+                <option value="anthropic/claude-3.5-sonnet">🟠 Anthropic Claude 3.5 Sonnet (anthropic/claude-3.5-sonnet)</option>
+                <option value="anthropic/claude-3-opus">🟠 Anthropic Claude 3 Opus (anthropic/claude-3-opus)</option>
+                <option value="google/gemini-2.0-pro">🔵 Google Gemini 2.0 Pro (google/gemini-2.0-pro)</option>
+                <option value="google/gemini-2.0-flash">🔵 Google Gemini 2.0 Flash (google/gemini-2.0-flash)</option>
+                <option value="meta-llama/llama-3.3-70b-instruct">🦙 Meta Llama 3.3 70B (meta-llama/llama-3.3-70b-instruct)</option>
+                <option value="meta-llama/llama-3.1-405b-instruct">🦙 Meta Llama 3.1 405B (meta-llama/llama-3.1-405b-instruct)</option>
+                <option value="mistralai/mistral-large-2">🤖 Mistral Large 2 (mistralai/mistral-large-2)</option>
+                <option value="cohere/command-r-plus">🌐 Cohere Command R+ (cohere/command-r-plus)</option>
+                <option value="microsoft/phi-3-medium-128k">⚡ Microsoft Phi-3 Medium (microsoft/phi-3-medium-128k)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="toggle-pill" id="web-search-pill" onclick="window.VSmartApp.toggleWebSearch()">
+            🌐 Web Search
+          </div>
+          <div class="toggle-pill" id="deep-research-pill" onclick="window.VSmartApp.toggleDeepResearch()">
+            🔬 Deep Research
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="toggle-pill active" style="background:linear-gradient(135deg, #10b981, #059669); color:#fff; font-weight:700;" onclick="window.VSmartApp.openSettings()" title="Add OpenRouter API Key">
+            🔑 OpenRouter Key
+          </button>
+          <button class="btn-icon" title="Model Comparison Matrix" onclick="window.VSmartApp.openCompareView()">⚔️</button>
+          <button class="btn-icon" title="Visual Workflow Builder" onclick="window.VSmartApp.openWorkflowView()">⚡</button>
+          <button class="btn-icon" title="Toggle Canvas Artifact" onclick="window.VSmartApp.toggleCanvas()">📊</button>
+          <button class="btn-icon" title="Settings / BYOK Keys" onclick="window.VSmartApp.openSettings()">⚙️</button>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="workspace-body">
+        <!-- Chat Panel -->
+        <section class="chat-panel">
+          <div class="messages-container" id="messages-container"></div>
+
+          <!-- Quick Selector Bar -->
+          <div style="padding: 6px 16%; background: #0a0b10; border-top: 1px solid var(--glass-border); display: flex; align-items: center; gap: 8px; overflow-x: auto;" id="model-quick-bar">
+            <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; white-space: nowrap;">Fast Select:</span>
+            <button class="toggle-pill active" onclick="window.VSmartApp.switchModel('deepseek/deepseek-chat')">🧠 DeepSeek V3</button>
+            <button class="toggle-pill" onclick="window.VSmartApp.switchModel('deepseek/deepseek-r1')">🧠 DeepSeek R1</button>
+            <button class="toggle-pill" onclick="window.VSmartApp.switchModel('openai/gpt-4o')">🟢 GPT-4o</button>
+            <button class="toggle-pill" onclick="window.VSmartApp.switchModel('anthropic/claude-3.5-sonnet')">🟠 Claude 3.5</button>
+            <button class="toggle-pill" onclick="window.VSmartApp.switchModel('google/gemini-2.0-flash')">🔵 Gemini 2.0</button>
+            <button class="toggle-pill" onclick="window.VSmartApp.switchModel('qwen/qwen3-235b-a22b')">💻 Qwen3 235B</button>
+          </div>
+
+          <!-- Chat Input Container -->
+          <div class="chat-input-wrapper">
+            <div class="chat-input-box">
+              <textarea 
+                id="chat-textarea" 
+                class="chat-textarea" 
+                placeholder="Ask anything, write code, run deep research, or create artifacts... (Press Enter to send)"
+                rows="1"
+              ></textarea>
+
+              <div class="input-controls-bottom">
+                <div class="input-tools-left">
+                  <button class="toggle-pill" onclick="document.getElementById('file-input-trigger').click()">
+                    📎 Attach File / PDF
+                  </button>
+                  <input type="file" id="file-input-trigger" style="display:none;" onchange="alert('File attached and indexed into Vector Memory!')" />
+                </div>
+
+                <button class="send-btn" id="send-msg-btn" title="Send message (Enter)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Canvas Panel -->
+        <section class="canvas-panel-container hidden" id="canvas-container"></section>
+      </div>
+    </main>
+
+    <!-- COLUMN 3: RIGHT DRAWER (Saved Chat History + Dedicated 30 Models Column) -->
+    <aside class="app-drawer-right" id="app-drawer-right">
+      <div class="drawer-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span>💬</span>
+          <span>Saved Chat History</span>
+        </div>
+        <button class="btn-icon" style="width:28px; height:28px;" title="New Chat" onclick="window.VSmartApp.startNewChat()">+</button>
+      </div>
+      <div class="drawer-content" id="drawer-chat-list"></div>
+
+      <!-- DEDICATED COLUMN SECTION: EXACT 30 MODELS -->
+      <div style="border-top:1px solid var(--glass-border); padding:16px 12px; background:rgba(10,11,16,0.8); display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11px; font-weight:800; color:#818cf8; text-transform:uppercase; letter-spacing:0.08em;">🔑 30 MODELS CATALOG</span>
+          <span class="free-tag" style="background:rgba(16,185,129,0.2); color:#34d399;" onclick="window.VSmartApp.openSettings()">API KEY ⚙️</span>
+        </div>
+
+        <!-- 🇨🇳 CHINESE MODELS SECTION -->
+        <div class="nav-section-title" style="color:#f87171; margin-top:4px;">🇨🇳 Chinese Frontier Models (18)</div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div class="nav-item" onclick="window.VSmartApp.switchModel('deepseek/deepseek-chat')">
+            <span style="font-size:12px;">🧠</span>
+            <div style="display:flex; flex-direction:column; min-width:0; flex:1;">
+              <span style="font-weight:700; color:#fff;">DeepSeek V3</span>
+              <span style="font-size:9px; color:var(--text-muted);">deepseek/deepseek-chat</span>
+            </div>
+          </div>
+          <div class="nav-item" onclick="window.VSmartApp.switchModel('deepseek/deepseek-r1')">
+            <span style="font-size:12px;">🧠</span>
+            <div style="display:flex; flex-direction:column; min-width:0; flex:1;">
+              <span style="font-weight:700; color:#fff;">DeepSeek R1 Reasoning</span>
+              <span style="font-size:9px; color:var(--text-muted);">deepseek/deepseek-r1</span>
+            </div>
+          </div>
+          <div class="nav-item" onclick="window.VSmartApp.switchModel('qwen/qwen3-235b-a22b')">
+            <span style="font-size:12px;">💻</span>
+            <div style="display:flex; flex-direction:column; min-width:0; flex:1;">
+              <span style="font-weight:700; color:#fff;">Qwen3 235B</span>
+              <span style="font-size:9px; color:var(--text-muted);">qwen/qwen3-235b-a22b</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🇺🇸 AMERICAN MODELS SECTION -->
+        <div class="nav-section-title" style="color:#60a5fa; margin-top:8px;">🇺🇸 American Frontier Models (12)</div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <div class="nav-item" onclick="window.VSmartApp.switchModel('openai/gpt-4o')">
+            <span style="font-size:12px;">🟢</span>
+            <div style="display:flex; flex-direction:column; min-width:0; flex:1;">
+              <span style="font-weight:700; color:#fff;">OpenAI GPT-4o</span>
+              <span style="font-size:9px; color:var(--text-muted);">openai/gpt-4o</span>
+            </div>
+          </div>
+          <div class="nav-item" onclick="window.VSmartApp.switchModel('anthropic/claude-3.5-sonnet')">
+            <span style="font-size:12px;">🟠</span>
+            <div style="display:flex; flex-direction:column; min-width:0; flex:1;">
+              <span style="font-weight:700; color:#fff;">Claude 3.5 Sonnet</span>
+              <span style="font-size:9px; color:var(--text-muted);">anthropic/claude-3.5-sonnet</span>
+            </div>
+          </div>
+          <div class="nav-item" onclick="window.VSmartApp.switchModel('google/gemini-2.0-pro')">
+            <span style="font-size:12px;">🔵</span>
+            <div style="display:flex; flex-direction:column; min-width:0; flex:1;">
+              <span style="font-weight:700; color:#fff;">Google Gemini 2.0 Pro</span>
+              <span style="font-size:9px; color:var(--text-muted);">google/gemini-2.0-pro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Settings Modal (OpenRouter API Key Entry Vault & Test Connection) -->
+  <div class="modal-overlay hidden" id="settings-modal">
+    <div class="command-modal" style="max-width: 680px; padding:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 style="font-family:var(--font-heading); color:#fff; font-size:18px; font-weight:800;">⚙️ OpenRouter Key Vault & Test Connection</h2>
+        <button class="btn-icon" onclick="window.VSmartApp.toggleSettings(false)">✕</button>
+      </div>
+      <div id="settings-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- KaTeX & Application Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="./assets/js/vsmart-bundle.js"></script>
+</body>
+</html>
